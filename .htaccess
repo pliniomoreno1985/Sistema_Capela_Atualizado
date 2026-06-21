@@ -1,0 +1,28 @@
+# ===============================
+# FORÇAR UTF-8 EM TODO O SITE
+# ===============================
+
+AddDefaultCharset UTF-8
+
+# HTML
+AddType 'text/html; charset=UTF-8' .html .htm
+
+# CSS
+AddType 'text/css; charset=UTF-8' .css
+
+# JavaScript
+AddType 'application/javascript; charset=UTF-8' .js
+
+# JSON
+AddType 'application/json; charset=UTF-8' .json
+
+# PHP
+<IfModule mod_php.c>
+    php_value default_charset "UTF-8"
+</IfModule>
+
+# ===============================
+# EVITA PROBLEMAS COM ACENTUAÇÃO
+# ===============================
+SetEnv LANG pt_BR.UTF-8
+SetEnv LC_ALL pt_BR.UTF-8

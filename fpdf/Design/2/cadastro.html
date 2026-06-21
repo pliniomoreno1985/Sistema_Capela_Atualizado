@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro do Falecido(a)</title>
+
+<style>
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #4D301B 0%, #6B4A33 100%);
+        padding: 20px;
+        margin: 0;
+    }
+
+    .container {
+        max-width: 650px;
+        margin: 40px auto;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+        overflow: hidden;
+        animation: fadein 0.7s ease;
+    }
+
+    @keyframes fadein {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .topo {
+        width: 100%;
+        text-align: center;
+        background: #ffffff;
+        padding: 20px 0 10px 0;
+    }
+
+    .topo img {
+        width: 140px;
+        opacity: 0.95;
+    }
+
+    h1 {
+        text-align: center;
+        color: #4D301B;
+        margin-bottom: 10px;
+    }
+
+    form {
+        padding: 20px 25px;
+    }
+
+    label {
+        font-weight: bold;
+        color: #4D301B;
+        margin-top: 12px;
+        display: block;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        background: #fafafa;
+        transition: 0.2s;
+    }
+
+    input:focus, select:focus {
+        border-color: #4D301B;
+        box-shadow: 0 0 4px rgba(77,48,27,0.4);
+        outline: none;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px;
+        width: 100%;
+        border: none;
+        background-color: #4D301B;
+        color: #fff;
+        border-radius: 6px;
+        font-size: 17px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #3a2413;
+    }
+
+    .resultado {
+        background: #f5f5f5;
+        margin: 20px;
+        padding: 15px;
+        border-radius: 8px;
+        white-space: pre-wrap;
+        font-weight: bold;
+        color: #4D301B;
+        text-align: center;
+    }
+
+.btn-voltar {
+    background: none;
+    border: none;
+    color: #4D301B;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+.btn-voltar:hover {
+    text-decoration: underline;
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+ <button class="btn-voltar" onclick="voltarMenu()">⬅ Voltar ao Menu</button>
+    <div class="topo">
+        <img src="logo.png" alt="Imagem PNG">
+    </div>
+
+    <h1>Cadastro do Falecido(a)</h1>
+
+    <form id="formCadastro">
+
+        <label>Falecido(a)</label>
+        <input type="text" id="falecido" required>
+
+        <label>Endereço</label>
+        <input type="text" id="endereco">
+
+        <label>Bairro</label>
+        <input type="text" id="bairro">
+
+        <label>Responsável</label>
+        <input type="text" id="responsavel">
+
+        <label>Telefone</label>
+        <input type="text" id="fone">
+
+         <label>Capela</label>
+        <select id="capela">
+            <option>Santo Antonio</option>
+            <option>Santa Teresinha</option>
+            <option>Sao Francisco</option>
+            <option>Santa Clara</option>
+            <option>Dona Nubia</option>
+            <option>Dona Clara</option>
+            <option>Dona Herminia</option>
+            <option>Capela Dupla</option>
+        </select>
+
+        <label>Funerária</label>
+        <select id="funeraria">
+            <option>Funeraria Recanto Verde</option>
+            <option>Funeraria Exclusiva Pax</option>
+            <option>Funeraria Pax Metropolitana</option>
+            <option>Funeraria Pax Brasil – Servicos e Comercio</option>
+            <option>Funeraria Cristo Redentor</option>
+            <option>Funeraria Seap</option>
+            <option>Funeraria Barral</option>
+            <option>Funeraria Eterna Pax</option>
+            <option>Funeraria Primma</option>
+            <option>Funeraria Belem</option>
+            <option>Funeraria Cruz Verde</option>
+            <option>Funeraria Clan</option>
+            <option>Funeraria Good Pax</option>
+            <option>Funeraria Duarte</option>
+            <option>Funeraria Max Domini</option>
+            <option>Funeraria Pax Nazare</option>
+            <option>Funeraria Renascer</option>
+            <option>Funeraria Vale da Eternidade</option>
+            <option>Funeraria Deus Provera</option>
+            <option>Funeraria Divina Paz</option>
+            <option>Funeraria Recanto das Palmeiras</option>
+            <option>Funeraria Pax Amor Eterno</option>
+            <option>Funeraria Moju Pax</option>
+            <option>Funeraria Fume-Pax</option>
+            <option>Funeraria Amazon Good</option>
+            <option>Funeraria Pax Sales</option>
+            <option>Funeraria Leao de Juda</option>
+            <option>Funeraria Marituba</option>
+            <option>Funeraria e Sociedade dos Reis</option>
+            <option>Funeraria Morada Eterna</option>
+            <option>Funeraria Belem Capanema</option>
+            <option>Funeraria Vitoria de Sharon</option>
+            <option>G.R.S Funerario</option>
+            <option>Funeraria Vida Eterna Pax</option>
+            <option>Funeraria Recanto da Paz Belem</option>
+            <option>Funeraria Recanto da Paz</option>
+            <option>Funeraria Rosa de Saron</option>
+            <option>Funeraria Pax Carioca</option>
+            <option>Funeraria New Life</option>
+            <option>Funeraria Paz na Eternidade</option>
+            <option>Funeraria Amazonia</option>
+            <option>Funeraria Hebron</option>
+            <option>Funeraria Porto Seguro</option>
+            <option>Funeraria Tempo da Paz</option>
+            <option>Funeraria Moura Pax</option>
+            <option>Funeraria Seaf</option>
+            <option>Funeraria Lirio dos Vales</option>
+            <option>Funeraria Paf-Eterna Pax</option>
+            <option>Funeraria Novo Milenio</option>
+            <option>Funeraria Dom da Paz</option>
+            <option>Funeraria Luna Pax</option>
+            <option>Funeraria Paz no Vale</option>
+            <option>Funeraria Jerusalem</option>
+            <option>Funeraria Pax Para – Servicos Postumos</option>
+            <option>Funeraria Parque das Palmeiras</option>
+            <option>Funeraria Presf</option>
+            <option>Funeraria Memorial Metropole</option>
+            <option>Funeraria Portal da Paz</option>
+            <option>Funeraria Lirio da Paz</option>
+            <option>Funeraria Recanto Verde</option>
+            <option>Funeraria Santa Cruz</option>
+            <option>Funeraria Parque das Oliveiras</option>
+            <option>Funeraria Lino Pax</option>
+            <option>Funeraria Cruzeiro</option>
+            <option>Funeraria Belem Pax</option>
+            <option>Funeraria Sao Joao</option>
+            <option>Funeraria Lider Servicos Funerarios Ltda.</option>
+        </select>
+
+        <label>Cemitério</label>
+        <select id="cemiterio">
+            <option>Santa Izabel Belem</option>
+            <option>Sao Jorge</option>
+            <option>Max Domini BR</option>
+            <option>Parque da Eternidade</option>
+            <option>Parque Nazare</option>
+            <option>Sao Sebastiao</option>
+            <option>Parque das Palmeiras</option>
+            <option>Parque Memorial Metropole</option>
+            <option>Santa Izabel Icoaraci</option>
+            <option>Santa Barbara</option>
+            <option>Mosqueiro</option>
+            <option>Sao Jose de Arimateia</option>
+            <option>Parque Girassol</option>
+            <option>Parque das Palmeiras Pirele</option>
+            <option>Sao Jose Castanhal</option>
+            <option>Interior do Estado</option>
+            <option>Outros Estados</option>
+        </select>
+
+        <label>Entrada</label>
+        <input type="time" id="entrada">
+
+        <label>Saída</label>
+        <input type="time" id="saida">
+
+        <label>Pagamento</label>
+        <select id="pagamento">
+            <option>Familia</option>
+            <option>Funeraria</option>
+        </select>
+
+        <label>Pago</label>
+        <select id="pago">
+            <option>Pix</option>
+            <option>Dinheiro</option>
+            <option>Nao Pago</option>
+        </select>
+
+        <label>Situação</label>
+        <select id="situacao">
+            <option>Em Aberto</option>
+            <option>Pago</option>
+            <option>Cancelado</option>
+        </select>
+
+        <label>Data</label>
+        <input type="date" id="data">
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+
+    <div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+document.getElementById("formCadastro").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const novoRegistro = {
+        id: Date.now(),
+        usuario_cadastrou: "admin",
+        falecido: falecido.value,
+        endereco: endereco.value,
+        bairro: bairro.value,
+        responsavel: responsavel.value,
+        telefone: fone.value,
+        capela: capela.value,
+        funeraria: funeraria.value,
+        cemiterio: cemiterio.value,
+        entrada: entrada.value,
+        saida: saida.value,
+        pagamento: pagamento.value,
+        pago: pago.value,
+        situacao: situacao.value,
+        data: data.value
+    };
+
+    fetch("salvar.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(novoRegistro)
+    })
+    .then(r => r.text())
+    .then(r => {
+        document.getElementById("resultado").innerText = r;
+        document.getElementById("formCadastro").reset();
+    })
+    .catch(err => {
+        document.getElementById("resultado").innerText = "Erro ao enviar: " + err;
+    });
+});
+
+function voltarMenu() {
+    window.location.href = "entrada.html";
+}
+</script>
+
+</body>
+</html>

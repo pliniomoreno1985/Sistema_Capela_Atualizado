@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+  Projeto: Sistema Web para Capela Mortuária dos Capuchinhos
+  Autor: Plínio Marinho de Oliveira
+  © 2026 Plínio Marinho de Oliveira
+  Todos os direitos reservados.
+-->
+
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Tela de Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #3a0d0c, #8a4f46, #c9a199);
+            background-size: 200% 200%;
+            animation: gradientMove 8s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .login {
+            width: 350px;
+            padding: 40px 35px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 0.7s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login h2 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: none;
+            border-radius: 10px;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #f0e8e8;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 0 10px rgba(255,255,255,0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #3a0d0c;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 17px;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.25);
+        }
+
+        button:hover {
+            background-color: #5a1c1b;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.35);
+        }
+
+        .mensagem {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            min-height: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="login">
+    <h2>Seja bem-vindo(a)!</h2>
+    <h3>Faça o seu Login</h3>
+
+    <input type="text" id="usuario" placeholder="Usuário">
+    <input type="password" id="senha" placeholder="Senha">
+
+    <button onclick="validarLogin()">Entrar</button>
+
+    <div class="mensagem" id="mensagem"></div>
+</div>
+
+<script>
+function validarLogin() {
+    const usuario = document.getElementById("usuario").value.trim();
+    const senha = document.getElementById("senha").value.trim();
+    const mensagem = document.getElementById("mensagem");
+
+    const usuarios = {
+        Admin: "capela@01",
+    };
+
+
+    if (usuarios[usuario] === senha) {
+
+        localStorage.setItem("usuarioLogado", usuario);
+
+        mensagem.style.color = "#00ff88";
+        mensagem.textContent = "Acesso permitido ✓";
+
+        setTimeout(() => {
+            window.location.href = "entrada.html";
+        }, 800);
+
+    } else {
+        mensagem.style.color = "#ff4b4b";
+        mensagem.textContent = "Acesso inválido ✗";
+    }
+}
+</script>
+
+</body>
+</html>

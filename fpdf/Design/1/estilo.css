@@ -1,0 +1,107 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #4D301B;
+    margin-bottom: 25px;
+}
+h3 {
+    text-align: center;
+    color: #4D301B;
+    margin-bottom: 25px;
+}
+.filtros {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ccc;
+    margin-bottom: 25px;
+}
+
+.filtros .linha {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.filtros label {
+    font-weight: bold;
+    color: #4D301B;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select {
+    padding: 8px;
+    border: 1px solid #c2b7a3;
+    border-radius: 5px;
+    width: 180px;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #4D301B;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #6A4226;
+}
+
+button.limpar {
+    background: #777;
+}
+
+button.limpar:hover {
+    background: #555;
+}
+
+button.pdf {
+    background: #008CBA;
+}
+
+button.pdf:hover {
+    background: #006f91;
+}
+
+button.periodo {
+    background: #13a113;
+}
+
+button.periodo:hover {
+    background: #0d7f0d;
+}
+
+/* Tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead {
+    background: #4D301B;
+    color: white;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f2ebe4;
+}

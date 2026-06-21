@@ -1,0 +1,36 @@
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+    padding: 20px;
+}
+
+h1 { text-align: center; }
+
+.filtros {
+    background: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+input, select {
+    padding: 6px;
+    margin-right: 10px;
+}
+
+button {
+    padding: 6px 10px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    border: 1px solid #ccc;
+}

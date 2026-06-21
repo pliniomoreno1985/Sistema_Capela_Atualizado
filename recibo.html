@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<!--
+  Projeto: Sistema Web para Capela Mortuária dos Capuchinhos
+  Autor: Plínio Marinho de Oliveira
+  © 2026 Plínio Marinho de Oliveira
+  Todos os direitos reservados.
+-->
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Recibo</title>
+
+<style>
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f4f4;
+    padding: 20px;
+}
+
+.pagina {
+    width: 210mm;
+    min-height: 297mm;
+    margin: auto;
+}
+
+.recibo {
+    border: 1px solid #ccc;
+    padding: 18px;
+    margin-bottom: 15mm;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #3a0d0c;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    margin-right: 15px;
+}
+
+.empresa {
+    font-size: 19px;
+    font-weight: bold;
+    color: #3a0d0c;
+}
+
+.info {
+    font-size: 12px;
+    color: #444;
+    margin-top: 3px;
+    line-height: 1.4;
+}
+
+.tipo {
+    text-align: right;
+    font-size: 13px;
+    font-weight: bold;
+    color: #3a0d0c;
+    margin-bottom: 8px;
+}
+
+.linha {
+    margin: 14px 0;
+    font-size: 15px;
+    color: #222;
+}
+
+input {
+    width: 65%;
+    border: none; /* REMOVIDA A LINHA */
+    outline: none;
+    font-size: 15px;
+    padding: 3px;
+    background: transparent;
+}
+
+.data-input {
+    width: 120px;
+}
+
+.assinatura {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+}
+
+.assinatura div {
+    width: 70%;
+    text-align: center;
+    font-size: 12px;
+    color: #333;
+}
+
+.linha-ass {
+    border-top: 2px solid #3a0d0c;
+    width: 80%;
+    margin: 40px auto 5px auto;
+}
+
+.btn {
+    text-align: center;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 25px;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #3a0d0c;
+    color: white;
+}
+
+@media print {
+
+body{
+    background:white;
+}
+
+button{
+    display:none;
+}
+
+.recibo{
+    border-radius:0;
+    box-shadow:none;
+    border:1px solid #000;
+}
+
+}
+
+.btn-voltar {
+    background: none;
+    border: none;
+    color: #4D301B;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+.btn-voltar:hover {
+    text-decoration: underline;
+}
+
+</style>
+
+<script>
+
+function copiarCampos() {
+
+document.querySelectorAll("[data-campo]").forEach(campo => {
+
+let nome = campo.getAttribute("data-campo");
+
+document.querySelectorAll(`[data-campo='${nome}']`).forEach(el => {
+
+el.value = campo.value;
+
+});
+
+});
+
+}
+
+// máscara data
+
+function mascaraData(input){
+
+let valor=input.value.replace(/\D/g,"").slice(0,8);
+
+if(valor.length>=5)
+
+input.value=valor.replace(/(\d{2})(\d{2})(\d{1,4})/,"$1/$2/$3");
+
+else if(valor.length>=3)
+
+input.value=valor.replace(/(\d{2})(\d{1,2})/,"$1/$2");
+
+else
+
+input.value=valor;
+
+copiarCampos();
+
+}
+
+function voltarMenu(){
+window.location.href="entrada.html";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<button class="btn-voltar" onclick="voltarMenu()">⬅ Voltar ao Menu</button>
+
+<div class="pagina">
+
+<!-- RECIBO ORIGINAL -->
+
+<div class="recibo">
+
+<div class="cabecalho">
+
+<img src="logo.png" class="logo">
+
+<div>
+
+<div class="empresa">Associação Educadora São Francisco de Assis</div>
+
+<div class="info">
+
+Endereço: Tv. Castelo Branco, 1541 - São Brás - Belém/Pa<br>
+
+CNPJ:06.303.192/0003-53 • Contato: (91) 3073-1504 / (91)99327-7164
+
+</div>
+
+</div>
+
+</div>
+
+<div class="linha">Recebemos: <input data-campo="recebemos" onkeyup="copiarCampos()"></div>
+
+<div class="linha">A importância de: R$ <input data-campo="valor" onkeyup="copiarCampos()"></div>
+
+<div class="linha">Referente ao aluguel da capela: <input data-campo="capela" onkeyup="copiarCampos()"></div>
+
+<div class="linha">Para o velório de: <input data-campo="velorio" onkeyup="copiarCampos()"></div>
+
+<div class="linha">Data: <input class="data-input" data-campo="data" oninput="mascaraData(this)"></div>
+
+<div class="assinatura">
+
+<div>
+
+<div class="linha-ass"></div>
+
+Assinatura
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RECIBO CÓPIA -->
+
+<div class="recibo">
+
+<div class="cabecalho">
+
+<img src="logo.png" class="logo">
+
+<div>
+
+<div class="empresa">Associação Educadora São Francisco de Assis</div>
+
+<div class="info">
+
+Endereço: Tv. Castelo Branco, 1541 - São Brás - Belém/Pa<br>
+
+CNPJ:06.303.192/0003-53 • Contato: (91) 3073-1504 / (91)99327-7164
+
+</div>
+
+</div>
+
+</div>
+
+<div class="linha">Recebemos: <input data-campo="recebemos"></div>
+
+<div class="linha">A importância de: R$ <input data-campo="valor"></div>
+
+<div class="linha">Referente ao aluguel da capela: <input data-campo="capela"></div>
+
+<div class="linha">Para o velório de: <input data-campo="velorio"></div>
+
+<div class="linha">Data: <input class="data-input" data-campo="data" oninput="mascaraData(this)"></div>
+
+<div class="assinatura">
+
+<div>
+
+<div class="linha-ass"></div>
+
+Assinatura
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="btn">
+
+<button onclick="window.print()">Gerar / Imprimir Recibo</button>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+====================================================
+Sistema Web para Capela Mortuária dos Capuchinhos
+====================================================
+
+Autor:
+Plínio Marinho de Oliveira
+Analista de Suporte em TI
+
+Formação Acadêmica:
+- Graduação em Systems Analysis and Development (Análise e Desenvolvimento de Sistemas) — 2021
+- Pós-graduação em Software and Systems Engineering — 2022
+- Pós-graduação em Network Engineering and Information Security — 2022
+- Pós-graduação em Cybersecurity — 2026
+Centro Universitário FAEL
+
+Dados do Projeto:
+Data de criação: 27/01/2026
+Última modificação: 27/01/2026
+Empresa: Associação Educadora São Francisco de Assis
+
+Objetivo do Projeto:
+Desenvolver um sistema web funcional e seguro, voltado para a gestão administrativa da
+Capela Mortuária dos Capuchinhos, com execução local em ambiente desktop.
+
+Descrição Geral:
+Sistema desenvolvido integralmente pelo autor, com foco em organização, confiabilidade
+das informações, segurança e facilidade de uso.
+
+Funcionalidades:
+- Cadastro de falecidos(as)
+- Relatórios: diário, semanal e mensal
+- Monitoramento de horários de saída
+- Controle de pagamentos
+- Geração automática de recibos
+
+Tecnologias:
+Front-end: HTML, CSS, JavaScript
+Back-end: PHP
+Banco de Dados: MySQL
+Ambiente: XAMPP (Apache e MySQL)
+
+====================================================

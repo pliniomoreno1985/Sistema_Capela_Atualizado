@@ -1,0 +1,30 @@
+CREATE DATABASE IF NOT EXISTS entrada
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE entrada;
+
+CREATE TABLE IF NOT EXISTS registros (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    usuario_cadastrou VARCHAR(100) NOT NULL,
+    falecido VARCHAR(150) NOT NULL,
+    endereco VARCHAR(150),
+    bairro VARCHAR(100),
+    responsavel VARCHAR(150),
+    telefone VARCHAR(30),
+    capela VARCHAR(50) NOT NULL,
+    funeraria VARCHAR(50),
+    cemiterio VARCHAR(100),
+    entrada TIME,
+    saida TIME,
+    pagamento VARCHAR(50),
+    pago VARCHAR(50),
+    situacao VARCHAR(50),
+    valor_pix DECIMAL(8,2) DEFAULT 0,
+    valor_especie DECIMAL(8,2) DEFAULT 0,
+    valor_total DECIMAL(8,2) NOT NULL,
+    data DATE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;

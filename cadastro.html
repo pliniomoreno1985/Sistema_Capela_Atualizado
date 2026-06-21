@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<title>Cadastro do Falecido(a)</title>
+
+<style>
+
+body{
+font-family:"Segoe UI",Arial,sans-serif;
+background:linear-gradient(135deg,#4D301B 0%,#6B4A33 100%);
+padding:20px;
+margin:0;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+background:#ffffff;
+border-radius:12px;
+box-shadow:0 4px 20px rgba(0,0,0,0.25);
+overflow:hidden;
+animation:fadein 0.7s ease;
+}
+
+@keyframes fadein{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.topo{
+width:100%;
+text-align:center;
+background:#ffffff;
+padding:20px 0 10px 0;
+}
+
+.topo img{
+width:140px;
+opacity:0.95;
+}
+
+h1{
+text-align:center;
+color:#4D301B;
+margin-bottom:10px;
+}
+
+form{
+padding:20px 25px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.campo{
+display:flex;
+flex-direction:column;
+}
+
+label{
+font-weight:bold;
+color:#4D301B;
+margin-bottom:4px;
+font-size:14px;
+}
+
+input,select{
+padding:9px;
+border-radius:6px;
+border:1px solid #ccc;
+background:#fafafa;
+transition:0.2s;
+font-size:14px;
+}
+
+input:focus,select:focus{
+border-color:#4D301B;
+box-shadow:0 0 4px rgba(77,48,27,0.4);
+outline:none;
+}
+
+.linha-inteira{
+grid-column:span 4;
+}
+
+button{
+margin-top:10px;
+padding:12px;
+border:none;
+background-color:#4D301B;
+color:#fff;
+border-radius:6px;
+font-size:17px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background-color:#3a2413;
+}
+
+.resultado{
+background:#f5f5f5;
+margin:20px;
+padding:15px;
+border-radius:8px;
+white-space:pre-wrap;
+font-weight:bold;
+color:#4D301B;
+text-align:center;
+}
+
+.btn-voltar{
+background:none;
+border:none;
+color:#4D301B;
+font-size:15px;
+cursor:pointer;
+font-weight:bold;
+margin-left:20px;
+}
+
+.btn-voltar:hover{
+text-decoration:underline;
+}
+
+@media(max-width:900px){
+form{grid-template-columns:repeat(2,1fr);}
+.linha-inteira{grid-column:span 2;}
+}
+
+@media(max-width:500px){
+form{grid-template-columns:1fr;}
+.linha-inteira{grid-column:span 1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<button class="btn-voltar" onclick="voltarMenu()">⬅ Voltar ao Menu</button>
+
+<div class="topo">
+<img src="logo.png">
+</div>
+
+<h1>Cadastro do Falecido(a)</h1>
+
+<form id="formCadastro">
+
+<div class="campo">
+<label>Falecido(a)</label>
+<input type="text" id="falecido" required>
+</div>
+
+<div class="campo">
+<label>Endereço</label>
+<input type="text" id="endereco">
+</div>
+
+<div class="campo">
+<label>Bairro</label>
+<input type="text" id="bairro">
+</div>
+
+<div class="campo">
+<label>Responsável</label>
+<input type="text" id="responsavel">
+</div>
+
+<div class="campo">
+<label>Telefone</label>
+<input type="text" id="fone">
+</div>
+
+<div class="campo">
+<label>Capela</label>
+<select id="capela">
+<option>Santo Antonio</option>
+<option>Santa Teresinha</option>
+<option>Sao Francisco</option>
+<option>Santa Clara</option>
+<option>Dona Nubia</option>
+<option>Dona Clara</option>
+<option>Dona Herminia</option>
+<option>Capela Dupla</option>
+</select>
+</div>
+
+<div class="campo">
+<label>Funerária</label>
+<select id="funeraria">
+ <option>Funeraria Caminho Eterno Pax</option>
+ <option>Funeraria Lima Pax</option>
+ <option>Funeraria Vida e Paz</option>
+            <option>Funeraria Recanto Verde</option>
+            <option>Funeraria Nossa Senhora do O</option>
+            <option>Funeraria Luz Eterna</option>
+            <option>Funeraria Jatoba Prime</option>
+            <option>Funeraria Exclusiva Pax</option>
+            <option>Funeraria Pax Metropolitana</option>
+            <option>Funeraria Pax Brasil – Servicos e Comercio</option>
+            <option>Funeraria Cristo Redentor</option>
+            <option>Funeraria Seap</option>
+            <option>Funeraria Barral</option>
+            <option>Funeraria Eterna Pax</option>
+            <option>Funeraria Primma</option>
+            <option>Funeraria Belem</option>
+            <option>Funeraria Cruz Verde</option>
+            <option>Funeraria Clan</option>
+            <option>Funeraria Good Pax</option>
+            <option>Funeraria Duarte</option>
+            <option>Funeraria Max Domini</option>
+            <option>Funeraria Pax Nazare</option>
+            <option>Funeraria Renascer</option>
+            <option>Funeraria Vale da Eternidade</option>
+            <option>Funeraria Deus Provera</option>
+            <option>Funeraria Divina Paz</option>
+            <option>Funeraria Recanto das Palmeiras</option>
+            <option>Funeraria Pax Amor Eterno</option>
+            <option>Funeraria Moju Pax</option>
+            <option>Funeraria Fume-Pax</option>
+            <option>Funeraria Amazon Good</option>
+            <option>Funeraria Pax Sales</option>
+            <option>Funeraria Leao de Juda</option>
+            <option>Funeraria Marituba</option>
+            <option>Funeraria e Sociedade dos Reis</option>
+            <option>Funeraria Morada Eterna</option>
+            <option>Funeraria Belem Capanema</option>
+            <option>Funeraria Vitoria de Sharon</option>
+            <option>G.R.S Funerario</option>
+            <option>Funeraria Vida Eterna Pax</option>
+            <option>Funeraria Recanto da Paz Belem</option>
+            <option>Funeraria Recanto da Paz</option>
+            <option>Funeraria Rosa de Saron</option>
+            <option>Funeraria Pax Carioca</option>
+            <option>Funeraria New Life</option>
+            <option>Funeraria Paz na Eternidade</option>
+            <option>Funeraria Amazonia</option>
+            <option>Funeraria Hebron</option>
+            <option>Funeraria Porto Seguro</option>
+            <option>Funeraria Tempo da Paz</option>
+            <option>Funeraria Moura Pax</option>
+            <option>Funeraria Seaf</option>
+            <option>Funeraria Lirio dos Vales</option>
+            <option>Funeraria Paf-Eterna Pax</option>
+            <option>Funeraria Novo Milenio</option>
+            <option>Funeraria Dom da Paz</option>
+            <option>Funeraria Luna Pax</option>
+            <option>Funeraria Paz no Vale</option>
+            <option>Funeraria Jerusalem</option>
+            <option>Funeraria Pax Para – Servicos Postumos</option>
+            <option>Funeraria Parque das Palmeiras</option>
+            <option>Funeraria Presf</option>
+            <option>Funeraria Memorial Metropole</option>
+            <option>Funeraria Portal da Paz</option>
+            <option>Funeraria Lirio da Paz</option>
+            <option>Funeraria Recanto Verde</option>
+            <option>Funeraria Santa Cruz</option>
+            <option>Funeraria Parque das Oliveiras</option>
+            <option>Funeraria Lino Pax</option>
+            <option>Funeraria Cruzeiro</option>
+            <option>Funeraria Belem Pax</option>
+            <option>Funeraria Sao Joao</option>
+            <option>Funeraria Lider Servicos Funerarios Ltda.</option>
+
+</select>
+</div>
+
+<div class="campo">
+<label>Cemitério</label>
+<select id="cemiterio">
+<option>Santa Izabel Belem</option>
+            <option>Uniao Good Pax</option>
+            <option>Recanto da Saudade</option>
+            <option>Sao Jorge</option>
+            <option>Max Domini BR</option>
+            <option>Parque da Eternidade</option>
+            <option>Parque Nazare</option>
+            <option>Sao Sebastiao</option>
+            <option>Parque das Palmeiras</option>
+            <option>Parque Memorial Metropole</option>
+            <option>Santa Izabel Icoaraci</option>
+            <option>Santa Barbara</option>
+            <option>Mosqueiro</option>
+            <option>Sao Jose de Arimateia</option>
+            <option>Parque Girassol</option>
+            <option>Parque das Palmeiras Pirele</option>
+            <option>Sao Jose Castanhal</option>
+            <option>Interior do Estado</option>
+            <option>Outros Estados</option>
+
+</select>
+</div>
+
+
+<div class="campo">
+<label>Entrada</label>
+<input type="time" id="entrada">
+</div>
+
+<div class="campo">
+<label>Saída</label>
+<input type="time" id="saida">
+</div>
+
+<div class="campo">
+<label>Pagamento</label>
+<select id="pagamento">
+<option>Familia</option>
+<option>Funeraria</option>
+</select>
+</div>
+
+<div class="campo">
+<label>Pago</label>
+<select id="pago">
+<option>Pix</option>
+<option>Especie</option>
+<option>Combinado</option>
+<option>Nao Pago</option>
+</select>
+</div>
+
+<div class="campo">
+<label>Situação</label>
+<select id="situacao">
+<option>Em Aberto</option>
+<option>Pago</option>
+<option>Cancelado</option>
+</select>
+</div>
+
+<!-- NOVOS CAMPOS -->
+
+<div class="campo">
+<label>Valor Pix</label>
+<input type="number" step="0.01" id="valor_pix" placeholder="Ex: 200.00">
+</div>
+
+<div class="campo">
+<label>Valor Espécie</label>
+<input type="number" step="0.01" id="valor_especie" placeholder="Ex: 500.00">
+</div>
+
+<div class="campo">
+<label>Data</label>
+<input type="date" id="data">
+</div>
+
+<div class="linha-inteira">
+<button type="submit">Cadastrar</button>
+</div>
+
+</form>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+document.getElementById("formCadastro").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const novoRegistro={
+
+id:Date.now(),
+usuario_cadastrou:"admin",
+
+falecido:falecido.value,
+endereco:endereco.value,
+bairro:bairro.value,
+responsavel:responsavel.value,
+telefone:fone.value,
+capela:capela.value,
+funeraria:funeraria.value,
+cemiterio:cemiterio.value,
+entrada:entrada.value,
+saida:saida.value,
+pagamento:pagamento.value,
+pago:pago.value,
+situacao:situacao.value,
+
+valor_pix:valor_pix.value,
+valor_especie:valor_especie.value,
+
+data:data.value
+
+};
+
+fetch("salvar.php",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(novoRegistro)
+})
+
+.then(r=>r.text())
+
+.then(r=>{
+resultado.innerText=r;
+formCadastro.reset();
+})
+
+.catch(err=>{
+resultado.innerText="Erro ao enviar: "+err;
+});
+
+});
+
+function voltarMenu(){
+window.location.href="entrada.html";
+}
+
+</script>
+
+</body>
+</html>

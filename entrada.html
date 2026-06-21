@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  Projeto: Sistema Web para Capela Mortuária dos Capuchinhos
+  Autor: Plínio Marinho de Oliveira
+  © 2026 Plínio Marinho de Oliveira
+  Todos os direitos reservados.
+-->
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Página Inicial</title>
+
+<style>
+
+/* ===== FUNDO ANIMADO ===== */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #3a0d0c, #8a4f46, #c9a199);
+    background-size: 200% 200%;
+    animation: bgMove 10s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== CARD ESTILO VIDRO ===== */
+.card {
+    width: 500px;
+    padding: 30px 40px;
+    display: flex;
+    gap: 25px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    animation: fadeIn 0.8s ease-out;
+    transition: 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== IMAGEM ===== */
+.card img {
+    width: 130px;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+}
+
+/* ===== TEXTOS ===== */
+.texto h1 {
+    margin: 0;
+    font-size: 32px;
+    color: #ffffff;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.texto p {
+    margin: 8px 0;
+    font-size: 18px;
+    color: #f0f0f0;
+}
+
+/* ===== ÁREA DOS BOTÕES (ESTILO ERP) ===== */
+.botao-area {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ===== BOTÕES ===== */
+.botao {
+    padding: 14px 22px;
+    text-decoration: none;
+    background: #ffffff22;
+    border: 2px solid #fff;
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    backdrop-filter: blur(6px);
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    font-size: 16px;
+}
+
+.botao:hover {
+    background: #ffffff44;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}
+
+.botao:active {
+    transform: scale(0.95);
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 600px) {
+
+    .card {
+        width: 90%;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .botao-area {
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <img src="logo.png" alt="Logo da Associação">
+
+    <div class="texto">
+        <h1>Menu Principal</h1>
+        <p>Associação Educadora São Francisco de Assis - Capela Mortuária dos Capuchinhos.</p>
+        <p>Acesso ao Sistema.</p>
+        <p>Paz e bem.</p>
+    </div>
+
+</div>
+
+<div class="botao-area">
+
+<a href="editar.html" class="botao">Atualização de Cadastro</a>
+
+<a href="cadastro.html" class="botao">Cadastro de Falecidos</a>
+
+<a href="relatorios.html" class="botao">Relatórios / Dados</a>
+
+<a href="recibo.html" class="botao">Recibo / Comprovante</a>
+
+<a href="login.html" class="botao">Sair</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Relatórios de Velórios</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<h1>Relatórios de Velórios</h1>
+
+<div class="filtros">
+
+<label>Data:</label>
+<input type="date" id="filtroData">
+
+<label>Capela:</label>
+<select id="filtroCapela">
+    <option value="">Todas</option>
+    <option>Capela 01</option>
+    <option>Capela 02</option>
+    <option>Capela 03</option>
+    <option>Capela 04</option>
+    <option>Capela 05</option>
+    <option>Capela 06</option>
+    <option>Capela 07</option>
+    <option>Capela 08</option>
+</select>
+
+<label>Falecido:</label>
+<input type="text" id="filtroFalecido" placeholder="Digite o nome">
+
+<label>Ano:</label>
+<input type="number" id="filtroAno" min="2000" max="2100">
+
+<button onclick="filtrar()">Filtrar</button>
+<button onclick="limparFiltros()">Limpar</button>
+
+<button onclick="gerarPDF('diario')">PDF Diário</button>
+<button onclick="gerarPDF('semanal')">PDF Semanal</button>
+<button onclick="gerarPDF('mensal')">PDF Mensal</button>
+
+</div>
+
+<table id="tabela" border="1">
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Falecido</th>
+    <th>Capela</th>
+    <th>Data</th>
+    <th>Ações</th>
+</tr>
+</thead>
+<tbody id="conteudoTabela"></tbody>
+</table>
+
+<script src="relatorios.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+    margin: 0;
+}
+
+/* TOPO */
+.topo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 3px solid #4D301B;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 60px;
+    height: auto;
+}
+
+h1 {
+    font-size: 26px;
+    color: #4D301B;
+}
+
+/* FILTROS */
+.filtros {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+}
+
+.campo label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #4D301B;
+}
+
+input, select {
+    padding: 8px;
+    border: 1px solid #b9b9b9;
+    border-radius: 6px;
+}
+
+/* BOTÕES */
+.botoes {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+button {
+    padding: 8px 15px;
+    background: #4D301B;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #3b2415;
+}
+
+button.limpar {
+    background: #777;
+}
+
+button.limpar:hover {
+    background: #555;
+}
+
+button.pdf {
+    background: #8b4513;
+}
+
+button.pdf:hover {
+    background: #6e3410;
+}
+
+/* TABELA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+thead {
+    background: #4D301B;
+    color: white;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr:hover {
+    background: #f0e7e2;
+}
